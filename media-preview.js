@@ -28,6 +28,7 @@ function hidePreview() {
   }
   media?.remove();
   panel.hidden = true;
+  panel.classList.remove('story-preview', 'story-photo');
   panel.style.translate = '';
   activeTrigger = activeSource = null;
   pinned = false;
@@ -49,6 +50,21 @@ function positionPreview() {
   if (!activeTrigger) return;
   panel.style.translate = '';
   const box = panel.getBoundingClientRect();
+  if (panel.classList.contains('story-preview')) {
+    const thumbnail = activeTrigger.querySelector('img');
+    const anchor = thumbnail.getBoundingClientRect();
+    const centerX = anchor.left + anchor.width / 2;
+    const left = Math.max(8, Math.min(centerX - box.width / 2, document.documentElement.clientWidth - box.width - 8));
+    // Photos expand over their thumbnail. Leave the caption exposed for video controls.
+    let top = anchor.top + (anchor.height - box.height) / 2;
+    if (panel.querySelector('video')) {
+      top = anchor.bottom + 4;
+      if (top + box.height > innerHeight && anchor.top > box.height) top = anchor.top - box.height - 4;
+    }
+    panel.style.setProperty('--preview-left', left + window.scrollX + 'px');
+    panel.style.setProperty('--preview-top', top + window.scrollY + 'px');
+    return;
+  }
   const title = activeTrigger.getBoundingClientRect();
   if (box.left < title.right && box.right > title.left && box.top < title.bottom && box.bottom > title.top) {
     // Keep the open panel from covering the phrase or link that opened it.
@@ -68,6 +84,10 @@ function showPreview(trigger, source) {
   const url = source.dataset.preview;
   const label = source.dataset.label || trigger.querySelector('img')?.alt || trigger.textContent.trim();
   const isVideo = url.endsWith('.mp4');
+  if (source.closest('.profile-text')) {
+    panel.classList.add('story-preview');
+    panel.classList.toggle('story-photo', !isVideo);
+  }
   const media = document.createElement(isVideo ? 'video' : 'img');
   if (isVideo) {
     media.muted = true;
@@ -92,12 +112,17 @@ function bindPreview(trigger, source) {
   trigger.setAttribute('aria-controls', panel.id);
   if (trigger.matches('button')) {
     trigger.setAttribute('aria-expanded', 'false');
-    trigger.addEventListener('click', () => {
-      if (activeTrigger === trigger && pinned) return hidePreview();
-      showPreview(trigger, source);
-      pinned = true;
-    });
   }
+  trigger.addEventListener('click', event => {
+    if (trigger.matches('a')) {
+      // On touchscreens the story thumbnail previews; the adjacent text follows the link.
+      if (!source.closest('.profile-text') || event.pointerType !== 'touch' || !event.target.matches('img')) return;
+      event.preventDefault();
+    }
+    if (activeTrigger === trigger && pinned) return hidePreview();
+    showPreview(trigger, source);
+    pinned = true;
+  });
   trigger.addEventListener('pointerenter', event => {
     if (event.pointerType !== 'touch') showPreview(trigger, source);
   });
@@ -125,6 +150,9 @@ for (const source of document.querySelectorAll('[data-preview]')) {
   }
 }
 
+window.addEventListener('resize', () => {
+  if (panel.classList.contains('story-preview')) positionPreview();
+});
 panel.addEventListener('pointerenter', () => clearTimeout(hideTimer));
 panel.addEventListener('pointerleave', scheduleHide);
 panel.addEventListener('focusin', () => clearTimeout(hideTimer));
