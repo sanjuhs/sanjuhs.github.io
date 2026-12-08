@@ -100,13 +100,32 @@
       margin-left: 0.8rem;
     }
 
-    .ss:hover img {
-      /* transform: scale(7.8); */
-      transform: scale(8.5);
+    .p2 {
+      --story-zoom: 12;
     }
 
-    .p2 .ss:hover img {
-      transform: scale(12);
+    .ss:hover img, .story-expanded .imggg {
+      transform: translateX(var(--story-shift, 0px)) scale(var(--fitted-zoom, var(--story-zoom, 8.5)));
+    }
+
+    .story-thumbnail {
+      display: inline-block;
+      margin-left: 0.8rem;
+    }
+
+    .story-thumbnail .imggg {
+      display: block;
+      position: relative;
+      margin-left: 0;
+      pointer-events: none;
+    }
+
+    .story-expanded .imggg {
+      z-index: 1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .profile-text .imggg { transition: none; }
     }
 
     .para {
@@ -175,7 +194,7 @@
     }
   </style>
   <link rel="stylesheet" href="media-preview.css" />
-  <script type="module" src="media-preview.js"></script>
+  <script type="module" src="story-preview.js"></script>
 </head>
 
 <body>
@@ -341,16 +360,16 @@
 
       <p class="p2">
         I started again with data structures and algorithms on
-        <a href="https://leetcode.com/problems/valid-parentheses/" data-preview="images/leetcode-parentheses.webp" data-label="Valid Parentheses on LeetCode">LeetCode<img src="images/leetcode-parentheses.webp" class="imggg" alt="LeetCode" /></a>.
+        <a href="https://leetcode.com/problems/valid-parentheses/" data-story-preview>LeetCode<span class="story-thumbnail"><img src="images/leetcode-parentheses.webp" class="imggg" alt="Valid Parentheses on LeetCode" /></span></a>.
         Then I found Andrej Karpathy’s lectures and built a little
-        <button type="button" class="preview-trigger" data-preview="images/gpt-attention.png">GPT<img src="images/gpt-attention.png" class="imggg" alt="Multi-head attention from my Karpathy study repo" /></button>
+        <button type="button" class="preview-trigger" data-story-preview>GPT<span class="story-thumbnail"><img src="images/gpt-attention.png" class="imggg" alt="Multi-head attention from my Karpathy study repo" /></span></button>
         from scratch. Once I could follow a prediction through the model, I wanted to know what it would take to put those weights on a chip.
       </p>
 
       <p class="p2">
         That got me into raw silicon. I’d zoom into a die photo from
         <a class="ss" href="https://tinytapeout.com/">Tiny Tapeout<img src="images/tinytapeout-4.jpg" class="imggg" alt="Tiny Tapeout 4 die photographed by Zeptobars" /></a>,
-        then go back to my own <button type="button" class="preview-trigger" data-preview="images/routed-rom.png">memory layout<img src="images/routed-rom.png" class="imggg" alt="KLayout render of the routed ROM in my EDA benchmark" /></button>
+        then go back to my own <button type="button" class="preview-trigger" data-story-preview>memory layout<span class="story-thumbnail"><img src="images/routed-rom.png" class="imggg" alt="KLayout render of the routed ROM in my EDA benchmark" /></span></button>
         and see what I could recognize. One of my TinyStories designs now computes the same 4,096 next-token scores as my reference model in simulation.
         When I tried to place the logic, it ran out of room. Here’s the <a href="research/w14-replay-and-placement.txt">actual tool output</a>.
       </p>
@@ -358,12 +377,12 @@
       <p class="p2">
         I want to build chipsets here in India. My first goal is to get a design into a fab and hold my own chip.
         Longer term, I’d love to build a semiconductor company here. I’m looking for
-        <a href="#contactInfo" data-preview="images/angel-funding.jpg" data-label="Angel manhwa artwork">angel funding<img src="images/angel-funding.jpg" class="imggg" alt="" /></a> to explore a 14 nm AI accelerator.
+        <a href="#contactInfo" data-story-preview>angel funding<span class="story-thumbnail"><img src="images/angel-funding.jpg" class="imggg" alt="Angel manhwa artwork" /></span></a> to explore a 14 nm AI accelerator.
       </p>
 
       <p class="p2">
-        Somewhere along the way I also started filming all of this. I make daily vlogs on <a href="https://www.instagram.com/sanjay_makes_reels/" data-preview="images/makes-reels-profile.webp" data-label="Sanjay Makes Reels Instagram profile and recent vlogs">Sanjay Makes Reels<img src="images/makes-reels-profile.webp" class="imggg" alt="" /></a>
-        and daily technology reels on Sanjay Builds Tech. <button type="button" class="preview-trigger" data-preview="video/sanjay-making-reels.mp4" data-poster="images/making-reels.jpg" data-label="Sanjay recording a reel">This is me mid-reel!<img src="images/making-reels.jpg" class="imggg" alt="" /></button>
+        Somewhere along the way I also started filming all of this. I make daily vlogs on <a href="https://www.instagram.com/sanjay_makes_reels/" data-story-preview>Sanjay Makes Reels<span class="story-thumbnail"><img src="images/makes-reels-profile.webp" class="imggg" alt="Sanjay Makes Reels Instagram profile and recent vlogs" /></span></a>
+        and daily technology reels on Sanjay Builds Tech. <button type="button" class="preview-trigger" data-story-preview>This is me mid-reel!<span class="story-thumbnail"><img src="images/making-reels.jpg" data-loop="images/making-reels-loop.webp" class="imggg" alt="Sanjay recording a reel" /></span></button>
       </p>
 
       <p class="p2">
@@ -381,7 +400,7 @@
 
       <p class="p2">
         By the way, if daily spammy vlogs are your thing, come find me on
-        <a href="https://www.instagram.com/sanjay_makes_reels/" data-preview="images/makes-reels-profile.webp" data-label="Sanjay Makes Reels Instagram profile and recent vlogs">Sanjay Makes Reels<img src="images/makes-reels-profile.webp" class="imggg" alt="" /></a>.
+        <a href="https://www.instagram.com/sanjay_makes_reels/" data-story-preview>Sanjay Makes Reels<span class="story-thumbnail"><img src="images/makes-reels-profile.webp" class="imggg" alt="Sanjay Makes Reels Instagram profile and recent vlogs" /></span></a>.
         I’ve managed to crack 1.5 million views in a month there, and 550k views on
         <a class="ss" href="https://www.instagram.com/sanjay_builds_tech/">Sanjay Builds Tech<img src="images/builds-tech-profile.jpg" class="imggg" alt="My Sanjay Builds Tech Instagram profile and chip-design reels" /></a>.
         I guess I’ll become an actor at this rate lol :’)
