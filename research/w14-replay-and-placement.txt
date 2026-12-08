@@ -1,0 +1,14 @@
+TinyStories W14 | Caravel RTL replay and SKY130 placement
+
+Simulator output with synchronous memory models. Selected lines from final-native-sram.log:
+PASS autonomous BOS 4096 calibrated logits and 4 Wishbone bytes clear_clocks=5458 embed_to_logits=4634381 embed_to_first_byte=4634906 cold_to_last_byte=4640400 ROM_reads=545781 SRAM_accesses=293482
+PASS frame=1 sampled_token=438 clocks_since_prior_launch=4634949 embed_to_first_byte=4625270 ROM_reads=545778 SRAM_accesses=288037
+PASS frame=2 sampled_token=259 clocks_since_prior_launch=4625326 embed_to_first_byte=4624006 ROM_reads=545773 SRAM_accesses=288037
+PASS frame=3 sampled_token=398 clocks_since_prior_launch=4624025 embed_to_first_byte=4620118 ROM_reads=545782 SRAM_accesses=288040
+PASS frame=4 sampled_token=12 clocks_since_prior_launch=4620173 embed_to_first_byte=4623096 ROM_reads=545777 SRAM_accesses=288041
+
+First full standard-cell map. Selected lines from placement.log:
+W14_FLOORPLAN STANDARD_CELLS 461229 CELL_AREA_NM2 3625621008000 LEGAL_ROW_AREA_NM2 1976135270400
+The complete mapped design exceeds the legal area before taps and routing
+
+1 square millimetre = 1,000,000,000,000 square nanometres. The mapped logic needed 3.626 mm². Only 1.976 mm² of legal placement rows remained.
