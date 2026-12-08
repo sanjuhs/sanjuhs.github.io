@@ -66,3 +66,13 @@
   }
   .media-preview img, .media-preview video { max-height: 40vh; }
 }
+
+.media-preview.story-preview {
+  position: absolute;
+  inset: var(--preview-top, 0px) auto auto var(--preview-left, 0px);
+  max-width: min(380px, calc(100vw - 16px));
+}
+
+/* The enlarged photo sits over its thumbnail; the link underneath stays clickable. */
+.story-photo { pointer-events: none; }
+.story-photo .media-preview-close { pointer-events: auto; }
