@@ -148,47 +148,6 @@
             font-size: 0.8rem;
         }
 
-        /* Hover video preview */
-        #ffhPreview {
-            position: fixed;
-            right: 16px;
-            top: 100px;
-            width: 360px;
-            max-width: 35vw;
-            background: #000;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
-            z-index: 1000;
-            display: none;
-            /* hidden by default */
-        }
-
-        #ffhPreview video {
-            display: block;
-            width: 100%;
-            height: auto;
-            position: relative;
-            z-index: 1;
-        }
-
-        #ffhPreview .close-btn {
-            position: absolute;
-            top: 6px;
-            right: 6px;
-            width: 28px;
-            height: 28px;
-            border: none;
-            border-radius: 14px;
-            background: rgba(0, 0, 0, 0.55);
-            color: #fff;
-            cursor: pointer;
-            line-height: 28px;
-            text-align: center;
-            font-size: 16px;
-            z-index: 2;
-        }
-
         @media screen and (max-width: 600px) {
             .navbar-logo {
                 font-size: 12px;
@@ -215,12 +174,10 @@
                 display: none;
             }
 
-            /* Disable hover preview on small screens */
-            #ffhPreview {
-                display: none !important;
-            }
         }
     </style>
+    <link rel="stylesheet" href="media-preview.css" />
+    <script type="module" src="media-preview.js"></script>
 </head>
 
 <body>
@@ -249,76 +206,76 @@
         <div class="section">
             <h2 class="section-title">Games</h2>
             <ul class="project-list">
-                <li><a href="game.html">Legend of the Necro Knight</a> - A 2D Top-Down Auto-Battler where you command an
+                <li data-preview="images/necro-knight-game/image1.png" data-label="Legend of the Necro Knight preview"><a href="game.html">Legend of the Necro Knight</a> - A 2D Top-Down Auto-Battler where you command an
                     undead army. Play in browser or download for Android! · <a href="https://github.com/sanjuhs/necroknightv1-game">Original game code</a></li>
-                <li>Gobble Hole - My Rust and Bevy prototype. Steer a hungry hole around a toy town and swallow everything small enough to fit. · <a href="images/gobble-hole.jpg">Screenshot<img class="imggg" src="images/gobble-hole.jpg" alt="Gobble Hole gameplay" loading="lazy" /></a></li>
-                <li><a href="https://bear-fisher.vercel.app/">Bear Fisher</a> - A Godot fishing game about a bear, a harpoon and an increasingly strange ocean. · <a href="images/bear-fisher.jpg">Screenshot<img class="imggg" src="images/bear-fisher.jpg" alt="Bear Fisher gameplay" loading="lazy" /></a></li>
-                <li>One More Thing - A Lua packing puzzle set in Uncle Albie’s shop. Turn the parcels until the suitcase closes. · <a href="images/one-more-thing.jpg">Screenshot<img class="imggg" src="images/one-more-thing.jpg" alt="One More Thing gameplay" loading="lazy" /></a></li>
-                <li>Farming Dragons - An exact-fit puzzle prototype where each sleeping dragon needs its own patch of mat. · <a href="images/farming-dragons.jpg">Screenshot<img class="imggg" src="images/farming-dragons.jpg" alt="Farming Dragons gameplay" loading="lazy" /></a></li>
-                <li><a href="https://rangoli-design-game.vercel.app/">Kolam · Dots &amp; Loops</a> - A browser puzzle where you rotate the pieces until a rangoli pattern closes. · <a href="https://github.com/sanjuhs/kolam-dots-and-loops">Code</a></li>
-                <li><a href="https://github.com/sanjuhs/joystick-controller-trainer">Joystick Trainer</a> - I built a desktop gamepad trainer to get better at Elden Ring. Reaction drills and boss fights record how quickly I move, dodge and press each button.</li>
+                <li data-preview="images/gobble-hole.jpg" data-label="Gobble Hole preview"><button class="preview-trigger" type="button">Gobble Hole</button> - My Rust and Bevy prototype. Steer a hungry hole around a toy town and swallow everything small enough to fit. · <a href="images/gobble-hole.jpg">Screenshot<img class="imggg" src="images/gobble-hole.jpg" alt="Gobble Hole gameplay" loading="lazy" /></a></li>
+                <li data-preview="images/bear-fisher.jpg" data-label="Bear Fisher preview"><a href="https://bear-fisher.vercel.app/">Bear Fisher</a> - A Godot fishing game about a bear, a harpoon and an increasingly strange ocean. · <a href="images/bear-fisher.jpg">Screenshot<img class="imggg" src="images/bear-fisher.jpg" alt="Bear Fisher gameplay" loading="lazy" /></a></li>
+                <li data-preview="images/one-more-thing.jpg" data-label="One More Thing preview"><button class="preview-trigger" type="button">One More Thing</button> - A Lua packing puzzle set in Uncle Albie’s shop. Turn the parcels until the suitcase closes. · <a href="images/one-more-thing.jpg">Screenshot<img class="imggg" src="images/one-more-thing.jpg" alt="One More Thing gameplay" loading="lazy" /></a></li>
+                <li data-preview="images/farming-dragons.jpg" data-label="Farming Dragons preview"><button class="preview-trigger" type="button">Farming Dragons</button> - An exact-fit puzzle prototype where each sleeping dragon needs its own patch of mat. · <a href="images/farming-dragons.jpg">Screenshot<img class="imggg" src="images/farming-dragons.jpg" alt="Farming Dragons gameplay" loading="lazy" /></a></li>
+                <li data-preview="images/previews/kolam-dots-loops.webp" data-label="Kolam · Dots &amp; Loops preview"><a href="https://rangoli-design-game.vercel.app/">Kolam · Dots &amp; Loops</a> - A browser puzzle where you rotate the pieces until a rangoli pattern closes. · <a href="https://github.com/sanjuhs/kolam-dots-and-loops">Code</a></li>
+                <li data-preview="images/previews/joystick-trainer.webp" data-label="Joystick Trainer preview"><a href="https://github.com/sanjuhs/joystick-controller-trainer">Joystick Trainer</a> - I built a desktop gamepad trainer to get better at Elden Ring. Reaction drills and boss fights record how quickly I move, dodge and press each button.</li>
             </ul>
         </div>
 
         <div class="section">
             <h2 class="section-title">Chip Design and Efficient AI</h2>
             <ul class="project-list">
-                <li><a href="research/w14-replay-and-placement.txt">TinyStories on SKY130</a> - My W14 RTL reproduced all 4,096 next-token scores. The placement log shows why the logic exceeded the 10 mm² budget.</li>
-                <li><a href="https://routing-module-180.vercel.app/models">RouteVoice</a> - Try the speech model in a browser and inspect the routed 180 nm compute engine. · <a href="https://github.com/sanjuhs/routevoice">Hardware and paper</a></li>
-                <li><a href="https://github.com/sanjuhs/chip-flow-gpu-bench">CPU vs GPU chip design</a> - An H100 cut isolated Ariane133 placement from 41.58 s to 5.62 s against 16 CPU threads. The full post-floorplan flow saved about 19 seconds.</li>
-                <li><a href="https://mini-rom-bench.vercel.app/">Mini ROM Bench</a> - A benchmark for turning fixed data into chip memory layouts.</li>
-                <li><a href="https://github.com/sanjuhs/ternary-llm-experiment">Ternary language models</a> - TinyStories experiments with low-bit weights, activations and packed inference.</li>
-                <li><a href="https://pocket-pet-ai.vercel.app/">Pocket Pet AI</a> - A research prototype for a wearable companion that runs a frozen, low-bit model locally. The experiments include a bit-accurate reference for an FPGA implementation. · <a href="https://github.com/sanjuhs/pocket-pet-ai">Code</a></li>
+                <li data-preview="images/previews/tinystories-on-sky130.webp" data-label="TinyStories on SKY130 preview"><a href="research/w14-replay-and-placement.txt">TinyStories on SKY130</a> - My W14 RTL reproduced all 4,096 next-token scores. The placement log shows why the logic exceeded the 10 mm² budget.</li>
+                <li data-preview="images/previews/routevoice.webp" data-label="RouteVoice preview"><a href="https://routing-module-180.vercel.app/models">RouteVoice</a> - Try the speech model in a browser and inspect the routed 180 nm compute engine. · <a href="https://github.com/sanjuhs/routevoice">Hardware and paper</a></li>
+                <li data-preview="images/previews/cpu-vs-gpu-chip-design.webp" data-label="CPU vs GPU chip design repository"><a href="https://github.com/sanjuhs/chip-flow-gpu-bench">CPU vs GPU chip design</a> - An H100 cut isolated Ariane133 placement from 41.58 s to 5.62 s against 16 CPU threads. The full post-floorplan flow saved about 19 seconds.</li>
+                <li data-preview="images/previews/mini-rom-bench.webp" data-label="Mini ROM Bench preview"><a href="https://mini-rom-bench.vercel.app/">Mini ROM Bench</a> - A benchmark for turning fixed data into chip memory layouts.</li>
+                <li data-preview="images/previews/ternary-language-models.webp" data-label="Ternary language models repository"><a href="https://github.com/sanjuhs/ternary-llm-experiment">Ternary language models</a> - TinyStories experiments with low-bit weights, activations and packed inference.</li>
+                <li data-preview="images/previews/pocket-pet-ai.webp" data-label="Pocket Pet AI preview"><a href="https://pocket-pet-ai.vercel.app/">Pocket Pet AI</a> - A research prototype for a wearable companion that runs a frozen, low-bit model locally. The experiments include a bit-accurate reference for an FPGA implementation. · <a href="https://github.com/sanjuhs/pocket-pet-ai">Code</a></li>
             </ul>
         </div>
 
         <div class="section">
             <h2 class="section-title">Hackathons</h2>
             <ul class="project-list">
-                <li><a href="https://github.com/sanjuhs/open-env-meta-final-hackathon">CADForge</a> - Second place at the Meta × Hugging Face × PyTorch OpenEnv hackathon. We trained models to write editable CAD and checked whether each part actually built. · <a href="https://huggingface.co/spaces/sanjuhs/cadforge-cadquery-openenv">Training and demo</a></li>
-                <li><a href="https://github.com/sanjuhs/productivity-browser-openai-hackathon">Productivity Browser Assistant</a> - Our team won the multimodal track at OpenAI AI Engineers Day. The assistant watches for distractions and gives a voice nudge. · <a href="https://youtu.be/TE2zivjCZro">Demo</a></li>
-                <li><a href="https://github.com/sanjuhs/ai-plushie-agent-web">PlushieOS</a> - Suhas Sharma and I put a voice assistant in an elephant plushie. Third place at Lightspeed India and Devfolio’s Warp Speed hackathon. · <a href="https://ai-plushie-agent-web.vercel.app/">Demo</a> · <a href="https://www.linkedin.com/posts/lightspeed-india_warpspeed2025-activity-7342848618455842818-iAsg">Results</a></li>
-                <li><a href="https://github.com/sanjuhs/build-small-hackathon-v1">Fire Boy</a> - A MiniCPM-powered virtual pet for the Build Small hackathon.</li>
-                <li><a href="https://educative-yap.vercel.app/">Educative Yap</a> - A hackathon studio that turns a recorded lesson into a narrated, editable animation. · <a href="https://github.com/sanjuhs/educative-yap-trueforge-polaris-hack">Code</a></li>
+                <li data-preview="images/previews/cadforge.webp" data-label="CADForge repository"><a href="https://github.com/sanjuhs/open-env-meta-final-hackathon">CADForge</a> - Second place at the Meta × Hugging Face × PyTorch OpenEnv hackathon. We trained models to write editable CAD and checked whether each part actually built. · <a href="https://huggingface.co/spaces/sanjuhs/cadforge-cadquery-openenv">Training and demo</a></li>
+                <li data-preview="images/previews/productivity-browser-assistant.webp" data-label="Productivity Browser Assistant repository"><a href="https://github.com/sanjuhs/productivity-browser-openai-hackathon">Productivity Browser Assistant</a> - Our team won the multimodal track at OpenAI AI Engineers Day. The assistant watches for distractions and gives a voice nudge. · <a href="https://youtu.be/TE2zivjCZro">Demo</a></li>
+                <li data-preview="images/previews/plushieos.webp" data-label="PlushieOS preview"><a href="https://github.com/sanjuhs/ai-plushie-agent-web">PlushieOS</a> - Suhas Sharma and I put a voice assistant in an elephant plushie. Third place at Lightspeed India and Devfolio’s Warp Speed hackathon. · <a href="https://ai-plushie-agent-web.vercel.app/">Demo</a> · <a href="https://www.linkedin.com/posts/lightspeed-india_warpspeed2025-activity-7342848618455842818-iAsg">Results</a></li>
+                <li data-preview="images/previews/fire-boy.webp" data-label="Fire Boy preview"><a href="https://github.com/sanjuhs/build-small-hackathon-v1">Fire Boy</a> - A MiniCPM-powered virtual pet for the Build Small hackathon.</li>
+                <li data-preview="images/previews/educative-yap.webp" data-label="Educative Yap preview"><a href="https://educative-yap.vercel.app/">Educative Yap</a> - A hackathon studio that turns a recorded lesson into a narrated, editable animation. · <a href="https://github.com/sanjuhs/educative-yap-trueforge-polaris-hack">Code</a></li>
             </ul>
         </div>
 
         <div class="section">
             <h2 class="section-title">Ideas, Experiments and Startups</h2>
             <ul class="project-list">
-                <li><a href="https://make-my-reels.vercel.app/">Make My Reels</a> - Describe a story and the editor finds clips in your camera roll, cuts a vertical reel and adds captions.</li>
-                <li><a href="https://screenroutes.com/">Screen Routes</a> - A library of screenshots and app flows for designers looking at how a whole task works on mobile or web.</li>
-                <li><a href="https://swarm-bill.vercel.app/">Swarm Bill</a> - A cost simulator for a swarm of AI agents. Change the assumptions and watch the receipt update. · <a href="https://github.com/sanjuhs/swarm-bill">Code</a></li>
-                <li><a href="https://kairos-marketing-priority.vercel.app/" target="_blank">Kairos</a> - My 3rd product
+                <li data-preview="images/previews/make-my-reels.webp" data-label="Make My Reels preview"><a href="https://make-my-reels.vercel.app/">Make My Reels</a> - Describe a story and the editor finds clips in your camera roll, cuts a vertical reel and adds captions.</li>
+                <li data-preview="images/previews/screen-routes.webp" data-label="Screen Routes preview"><a href="https://screenroutes.com/">Screen Routes</a> - A library of screenshots and app flows for designers looking at how a whole task works on mobile or web.</li>
+                <li data-preview="images/previews/swarm-bill.webp" data-label="Swarm Bill preview"><a href="https://swarm-bill.vercel.app/">Swarm Bill</a> - A cost simulator for a swarm of AI agents. Change the assumptions and watch the receipt update. · <a href="https://github.com/sanjuhs/swarm-bill">Code</a></li>
+                <li data-preview="images/previews/kairos.webp" data-label="Kairos preview"><a href="https://kairos-marketing-priority.vercel.app/" target="_blank">Kairos</a> - My 3rd product
                     - A productivity monitoring tool</li>
-                <li><a id="ffhLink" href="https://ffhv1.vercel.app/" target="_blank">Finance for Humans</a> - Fun
+                <li data-preview="video/Finance-for-Humans-App-Demo.mp4" data-label="Finance for Humans preview"><a href="https://ffhv1.vercel.app/" target="_blank">Finance for Humans</a> - Fun
                     Fintech app for
                     humans to bet with each other or sign MOUs with employees and others</li>
-                <li><a href="https://www.creditcardcat.com/" target="_blank">Credit Card Cat</a> - An idea to make
+                <li data-preview="images/previews/credit-card-cat.webp" data-label="Credit Card Cat preview"><a href="https://www.creditcardcat.com/" target="_blank">Credit Card Cat</a> - An idea to make
                     pointsguy for all credit cards around the world</li>
-                <li><a href="https://finance-uiai-upload-frotnend.vercel.app/" target="_blank">Credit Card Cat CMS</a> -
+                <li data-preview="images/previews/credit-card-cat-cms.webp" data-label="Credit Card Cat CMS preview"><a href="https://finance-uiai-upload-frotnend.vercel.app/" target="_blank">Credit Card Cat CMS</a> -
                     A CMS for Credit Card Cat</li>
-                <li><a href="https://superragv3.vercel.app/" target="_blank">Super RAG</a> - To make a well functioning
+                <li data-preview="images/previews/super-rag.webp" data-label="Super RAG preview"><a href="https://superragv3.vercel.app/" target="_blank">Super RAG</a> - To make a well functioning
                     RAG Application</li>
-                <li><a href="https://benchmark-maths-test.vercel.app/">Benchmark Math Test</a> - A short-answer math benchmark with 100 public development questions. The question inspector shows the prompts, reference answers and how the models scored. · <a href="https://github.com/sanjuhs/benchmark-math-test">Code</a></li>
-                <li><a href="https://sanjuhs.github.io/iqoo-film-director/">Mini Film Director</a> - A phone prototype for directing a solo fashion reel. Step through the proposed shots using sample footage. · <a href="https://github.com/sanjuhs/iqoo-film-director">Design and walkthrough</a></li>
-                <li><a href="https://github.com/sanjuhs/robo-pup-decision-model">RoboPup Arena</a> - Miso is a simulated robot dog. A MuJoCo playground and onboard camera let me test how it plans a mission and learns physical skills.</li>
+                <li data-preview="images/previews/benchmark-math-test.webp" data-label="Benchmark Math Test preview"><a href="https://benchmark-maths-test.vercel.app/">Benchmark Math Test</a> - A short-answer math benchmark with 100 public development questions. The question inspector shows the prompts, reference answers and how the models scored. · <a href="https://github.com/sanjuhs/benchmark-math-test">Code</a></li>
+                <li data-preview="images/previews/mini-film-director.webp" data-label="Mini Film Director preview"><a href="https://sanjuhs.github.io/iqoo-film-director/">Mini Film Director</a> - A phone prototype for directing a solo fashion reel. Step through the proposed shots using sample footage. · <a href="https://github.com/sanjuhs/iqoo-film-director">Design and walkthrough</a></li>
+                <li data-preview="images/previews/robopup-arena.webp" data-label="RoboPup Arena preview"><a href="https://github.com/sanjuhs/robo-pup-decision-model">RoboPup Arena</a> - Miso is a simulated robot dog. A MuJoCo playground and onboard camera let me test how it plans a mission and learns physical skills.</li>
             </ul>
         </div>
 
         <div class="section">
             <h2 class="section-title">Inactive Ideas</h2>
             <ul class="project-list">
-                <li><a href="https://lorealp-brandstorm-hacakthon.vercel.app/demo/feed" target="_blank">L'Oreal
+                <li data-preview="images/previews/l-oreal-brandstorm.webp" data-label="L&#x27;Oreal Brandstorm preview"><a href="https://lorealp-brandstorm-hacakthon.vercel.app/demo/feed" target="_blank">L'Oreal
                         Brandstorm</a> - Example social media website for male fashion</li>
-                <li><a href="https://cl-ad-tchat.vercel.app/" target="_blank">Web Chat</a> - A web version of a React
+                <li data-preview="images/previews/web-chat.webp" data-label="Web Chat preview"><a href="https://cl-ad-tchat.vercel.app/" target="_blank">Web Chat</a> - A web version of a React
                     Native webchat I had made long time back to talk to AI bot Aditi</li>
-                <li><a href="https://sparrowsiftui.sanjayprasadhs.com/" target="_blank">Sparrow SwiftUI</a> - For making
+                <li data-preview="images/previews/sparrow-swiftui.webp" data-label="Sparrow SwiftUI repository"><a href="https://github.com/sanjuhs/sparrowsiftv1" target="_blank">Sparrow SwiftUI</a> - For making
                     a website that can build web artifacts made with older Claude models and NextJS</li>
-                <li><a href="https://ai-rpg-game.vercel.app/" target="_blank">AI RPG Game</a> - An AI-powered RPG game
+                <li data-preview="images/previews/ai-rpg-game.webp" data-label="AI RPG Game preview"><a href="https://ai-rpg-game.vercel.app/" target="_blank">AI RPG Game</a> - An AI-powered RPG game
                 </li>
                 <li>Icon Generator - Currently broken</li>
-                <li><a href="https://play.google.com/store/apps/details?id=com.edxperimental.Fruitsopedia"
+                <li data-preview="images/previews/fruitpedia.webp" data-label="FruitPedia preview"><a href="https://play.google.com/store/apps/details?id=com.edxperimental.Fruitsopedia"
                         target="_blank">FruitPedia</a> - Play Store released app</li>
             </ul>
         </div>
@@ -326,19 +283,19 @@
         <div class="section">
             <h2 class="section-title">Websites Made for Clients</h2>
             <ul class="project-list">
-                <li><a href="https://edxperimentallabs.com/" target="_blank">EdXperimental Labs</a> - Company Website of
+                <li data-preview="images/previews/edxperimental-labs.webp" data-label="EdXperimental Labs preview"><a href="https://edxperimentallabs.com/" target="_blank">EdXperimental Labs</a> - Company Website of
                     Mine!</li>
-                <li><a href="https://ust-trivandrum-gen-a-iday.vercel.app/" target="_blank">UST AI Event</a> - Website I
+                <li data-preview="images/previews/ust-ai-event.webp" data-label="UST AI Event preview"><a href="https://ust-trivandrum-gen-a-iday.vercel.app/" target="_blank">UST AI Event</a> - Website I
                     had made for UST AI event</li>
-                <li><a href="https://ganesha-ecommv1.vercel.app/" target="_blank">Ganesha E-commerce</a> - Website I
+                <li data-preview="images/previews/ganesha-e-commerce.webp" data-label="Ganesha E-commerce preview"><a href="https://ganesha-ecommv1.vercel.app/" target="_blank">Ganesha E-commerce</a> - Website I
                     made to test out selling Ganesha Art as NFTs and integrating payment gateways</li>
-                <li><a href="https://itc-test-1.vercel.app/" target="_blank">ITC Vendor Portal</a> - Website I was
+                <li data-preview="images/previews/itc-vendor-portal.webp" data-label="ITC Vendor Portal preview"><a href="https://itc-test-1.vercel.app/" target="_blank">ITC Vendor Portal</a> - Website I was
                     testing/making for ITC for their vendors</li>
-                <li><a href="https://nidhi-ventures-website.vercel.app/" target="_blank">Nidhi Ventures</a> - A landing
+                <li data-preview="images/previews/nidhi-ventures.webp" data-label="Nidhi Ventures preview"><a href="https://nidhi-ventures-website.vercel.app/" target="_blank">Nidhi Ventures</a> - A landing
                     page I made for a friend</li>
-                <li><a href="https://peritas-sol-security.vercel.app/" target="_blank">Peritas Sol Security</a> -
+                <li data-preview="images/previews/peritas-sol-security.webp" data-label="Peritas Sol Security preview"><a href="https://peritas-sol-security.vercel.app/" target="_blank">Peritas Sol Security</a> -
                     Landing website for a revamped private limited company in India</li>
-                <li><a href="https://way-faster-hire-me.vercel.app/#pricing" target="_blank">Way Faster Hire Me</a> - A
+                <li data-preview="images/previews/way-faster-hire-me.webp" data-label="Way Faster Hire Me preview"><a href="https://way-faster-hire-me.vercel.app/#pricing" target="_blank">Way Faster Hire Me</a> - A
                     website I made to experiment with vibe coding</li>
             </ul>
         </div>
@@ -346,11 +303,11 @@
         <div class="section">
             <h2 class="section-title">Writing</h2>
             <ul class="project-list">
-                <li><a href="https://traffic-lamp-light-novel.vercel.app/" target="_blank">Traffic Lamp
+                <li data-preview="images/previews/traffic-lamp-reincarnation.webp" data-label="Traffic Lamp Reincarnation preview"><a href="https://traffic-lamp-light-novel.vercel.app/" target="_blank">Traffic Lamp
                         Reincarnation</a> - Light novel I am actively writing</li>
-                <li><a href="https://knataka-semi.vercel.app/" target="_blank">Karnataka Semiconductor</a> - A
+                <li data-preview="images/previews/karnataka-semiconductor.webp" data-label="Karnataka Semiconductor preview"><a href="https://knataka-semi.vercel.app/" target="_blank">Karnataka Semiconductor</a> - A
                     book/policy novella for making semiconductors in India</li>
-                <li><a href="https://litm-comic.vercel.app/" target="_blank">Life in a Metro</a> - My personal
+                <li data-preview="images/previews/life-in-a-metro.webp" data-label="Life in a Metro preview"><a href="https://litm-comic.vercel.app/" target="_blank">Life in a Metro</a> - My personal
                     self-published comics</li>
                 <li>Fighter JET Novel - Another potential Light novel (TBD)</li>
             </ul>
@@ -359,7 +316,7 @@
         <div class="section">
             <h2 class="section-title">Poll Analyst Prototype</h2>
             <ul class="project-list">
-                <li><a href="https://poll-analyst-v2.vercel.app/v2/ai-landing" target="_blank">Poll Analyst</a> -
+                <li data-preview="images/previews/poll-analyst.webp" data-label="Poll Analyst preview"><a href="https://poll-analyst-v2.vercel.app/v2/ai-landing" target="_blank">Poll Analyst</a> -
                     AI-powered poll analysis tool</li>
             </ul>
         </div>
@@ -375,115 +332,6 @@
             </ul>
         </div>
     </div>
-
-    <!-- Hover video preview container (desktop only) -->
-    <div id="ffhPreview" class="desktop-only" aria-hidden="true">
-        <button class="close-btn" type="button" aria-label="Close preview">×</button>
-        <video id="ffhVideo" muted loop playsinline controls preload="metadata">
-            <source src="video/Finance-for-Humans-App-Demo.mp4" type="video/mp4" />
-        </video>
-    </div>
-
-
-    <script>
-        (function () {
-            var link = document.getElementById('ffhLink');
-            var preview = document.getElementById('ffhPreview');
-            var video = document.getElementById('ffhVideo');
-
-            if (!link || !preview || !video) return;
-
-            var isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
-
-            if (isTouchDevice || window.matchMedia('(max-width: 600px)').matches) {
-                // Disable behavior on touch/mobile
-                return;
-            }
-
-            var manualOpen = false;
-            var hideTimeoutId = null;
-
-            var show = function () {
-                preview.style.display = 'block';
-                // Try autoplay muted
-                var p = video.play();
-                if (p && typeof p.catch === 'function') {
-                    p.catch(function () { /* ignore */ });
-                }
-            };
-
-            var hide = function () {
-                preview.style.display = 'none';
-                video.pause();
-                manualOpen = false;
-                if (hideTimeoutId) {
-                    clearTimeout(hideTimeoutId);
-                    hideTimeoutId = null;
-                }
-            };
-
-            var overPreview = false;
-            var overLink = false;
-            var scheduleHide = function () {
-                if (manualOpen) return;
-                if (hideTimeoutId) {
-                    clearTimeout(hideTimeoutId);
-                    hideTimeoutId = null;
-                }
-                hideTimeoutId = setTimeout(function () {
-                    if (!overPreview && !overLink && !manualOpen) hide();
-                }, 2500); // 2.5s grace period
-            };
-
-            link.addEventListener('mouseenter', function () {
-                overLink = true;
-                show();
-                if (hideTimeoutId) {
-                    clearTimeout(hideTimeoutId);
-                    hideTimeoutId = null;
-                }
-            });
-            link.addEventListener('mouseleave', function () {
-                overLink = false;
-                scheduleHide();
-            });
-
-            preview.addEventListener('mouseenter', function () {
-                overPreview = true;
-                show();
-                if (hideTimeoutId) {
-                    clearTimeout(hideTimeoutId);
-                    hideTimeoutId = null;
-                }
-            });
-            preview.addEventListener('mouseleave', function () {
-                overPreview = false;
-                scheduleHide();
-            });
-
-            // Clicking the link also opens and keeps it until closed
-            link.addEventListener('click', function (e) {
-                // If user wants to open the external site, let default behavior continue.
-                // But also keep the preview pinned open.
-                manualOpen = true;
-                show();
-            });
-
-            // Close button and Esc
-            var closeBtn = preview.querySelector('.close-btn');
-            if (closeBtn) {
-                closeBtn.addEventListener('click', function () {
-                    hide();
-                });
-            }
-
-            document.addEventListener('keydown', function (e) {
-                if (e.key === 'Escape') {
-                    hide();
-                }
-            });
-        })();
-    </script>
 
     <footer>
         <p class="p2 lowM">Contact me:</p>
