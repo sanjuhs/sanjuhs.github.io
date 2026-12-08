@@ -74,5 +74,22 @@
 }
 
 /* The enlarged photo sits over its thumbnail; the link underneath stays clickable. */
-.story-photo { pointer-events: none; }
-.story-photo .media-preview-close { pointer-events: auto; }
+.story-photo {
+  pointer-events: none;
+  visibility: hidden;
+  transform: translateX(var(--thumb-x, 0px)) scale(var(--thumb-scale, .06));
+  transition: transform .2s ease, visibility 0s linear .2s;
+}
+
+.story-photo.expanded {
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.story-photo .media-preview-close { visibility: hidden; }
+.story-photo.pinned .media-preview-close { visibility: visible; pointer-events: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  .story-photo, .profile-text .ss .imggg { transition: none; }
+}
