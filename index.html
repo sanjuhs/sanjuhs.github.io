@@ -174,6 +174,8 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="media-preview.css" />
+  <script type="module" src="media-preview.js"></script>
 </head>
 
 <body>
@@ -339,16 +341,16 @@
 
       <p class="p2">
         I started again with data structures and algorithms on
-        <a class="ss" href="https://leetcode.com/">LeetCode<img src="images/leetcode.png" class="imggg" alt="LeetCode" /></a>.
+        <a href="https://leetcode.com/problems/valid-parentheses/" data-preview="images/leetcode-parentheses.webp" data-label="Valid Parentheses on LeetCode">LeetCode<img src="images/leetcode-parentheses.webp" class="imggg" alt="LeetCode" /></a>.
         Then I found Andrej Karpathy’s lectures and built a little
-        <a class="ss" href="images/gpt-attention.png">GPT<img src="images/gpt-attention.png" class="imggg" alt="Multi-head attention from my Karpathy study repo" /></a>
+        <button type="button" class="preview-trigger" data-preview="images/gpt-attention.png">GPT<img src="images/gpt-attention.png" class="imggg" alt="Multi-head attention from my Karpathy study repo" /></button>
         from scratch. Once I could follow a prediction through the model, I wanted to know what it would take to put those weights on a chip.
       </p>
 
       <p class="p2">
         That got me into raw silicon. I’d zoom into a die photo from
         <a class="ss" href="https://tinytapeout.com/">Tiny Tapeout<img src="images/tinytapeout-4.jpg" class="imggg" alt="Tiny Tapeout 4 die photographed by Zeptobars" /></a>,
-        then go back to my own <a class="ss" href="images/routed-rom.png">memory layout<img src="images/routed-rom.png" class="imggg" alt="KLayout render of the routed ROM in my EDA benchmark" /></a>
+        then go back to my own <button type="button" class="preview-trigger" data-preview="images/routed-rom.png">memory layout<img src="images/routed-rom.png" class="imggg" alt="KLayout render of the routed ROM in my EDA benchmark" /></button>
         and see what I could recognize. One of my TinyStories designs now computes the same 4,096 next-token scores as my reference model in simulation.
         When I tried to place the logic, it ran out of room. Here’s the <a href="research/w14-replay-and-placement.txt">actual tool output</a>.
       </p>
@@ -356,18 +358,13 @@
       <p class="p2">
         I want to build chipsets here in India. My first goal is to get a design into a fab and hold my own chip.
         Longer term, I’d love to build a semiconductor company here. I’m looking for
-        <a href="#contactInfo">angel funding</a> to explore a 14 nm AI accelerator.
+        <a href="#contactInfo" data-preview="images/angel-funding.jpg" data-label="Angel manhwa artwork">angel funding<img src="images/angel-funding.jpg" class="imggg" alt="" /></a> to explore a 14 nm AI accelerator.
       </p>
 
       <p class="p2">
         Somewhere along the way I also started filming all of this. I make daily vlogs on Sanjay Makes Reels
-        and daily technology reels on Sanjay Builds Tech. This is me mid-reel!
+        and daily technology reels on Sanjay Builds Tech. <button type="button" class="preview-trigger" data-preview="video/sanjay-making-reels.mp4" data-poster="images/making-reels.jpg" data-label="Sanjay recording a reel">This is me mid-reel!<img src="images/making-reels.jpg" class="imggg" alt="" /></button>
       </p>
-      <video controls muted playsinline preload="none" width="280" style="max-width: 100%; border-radius: 20px;"
-             poster="images/making-reels.jpg" aria-label="Sanjay recording a reel, silent video">
-        <source src="video/sanjay-making-reels.mp4" type="video/mp4" />
-        <a href="video/sanjay-making-reels.mp4">Watch the silent clip</a>
-      </video>
 
       <p class="p2">
         Other than building and hacking products i thoroughly enjoy going on
